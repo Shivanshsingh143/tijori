@@ -1,5 +1,7 @@
 # Tijori (GirviPro) PRD
 
+> This document was written for version 1.3. The app in this repository is version 1.6.
+
 Dec 23, 2026 · @Shivansh Singh
 
 Tijori is an offline girvi (pawn loan) register for Indian jewellery shops, in English and Hindi. It was earlier called GirviPro; this document describes version 1.3.

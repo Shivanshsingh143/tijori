@@ -1,10 +1,12 @@
-# Tijori (GirviPro)
+# Tijori
 
-An offline girvi (pawn loan) register for Indian jewellery shops, in English and Hindi. Version 1.3.
+An offline girvi (pawn loan) register for Indian jewellery shops, in English and Hindi. Version 1.6. Earlier called GirviPro.
 
 A shop owner can add customers and pledged jewellery, work out simple or compound interest, take payments, release items, and produce receipts and reports. Records are encrypted and stay on the shop's own device.
 
-![Dashboard with made-up sample data](docs/dashboard.png)
+![Dashboard of the sample shop, with made-up data](docs/dashboard.png)
+
+<img src="docs/mobile.png" alt="The same dashboard on a phone" width="280">
 
 ## What it does
 
@@ -19,25 +21,73 @@ A shop owner can add customers and pledged jewellery, work out simple or compoun
 - **Voice entry:** suggests fields from Hindi, Hinglish or English speech
 - **Backup:** one password-protected file, checked when it is made
 
-The full list of use cases and requirements is in [docs/PRD.md](docs/PRD.md).
+## Skills and technology
 
-## Run it
+| Area | Used in Tijori |
+| --- | --- |
+| Front end | JavaScript, HTML and CSS, with no framework or outside libraries in the app |
+| Offline use | Progressive web app: service worker and web manifest |
+| Storage and security | IndexedDB, Web Crypto API, AES-256-GCM, PBKDF2 |
+| Files | Excel, CSV and PDF written by the app itself |
+| Build and tests | Python, Node.js, Playwright |
+| Product | Product requirements document (PRD), use cases, acceptance tests |
 
-Open `index.html` in Chrome and choose **See a sample shop**. There is nothing to install or build.
+## Try it
 
-To serve it locally: `python3 -m http.server 8000`, then open `http://localhost:8000`.
+1. Download this repository (**Code > Download ZIP**) and unzip it.
+2. Open `app/index.html` in Chrome.
+3. Choose **See a sample shop**.
 
-## Test it
+## Install it on a phone or computer
 
-`node tests/engine.test.js` checks the interest engine and the voice parser directly from `index.html`.
+1. Put the `app` folder on any HTTPS website host. The host only gives out the app; shop records never go to it.
+2. Open that address in Chrome (Android, Windows) or Safari (iPhone).
+3. Android: menu > Add to Home screen or Install app. iPhone: Share > Add to Home Screen. Windows: install icon in the address bar.
+4. After the first opening it works without internet.
 
-## How it is built
+Use one fixed address for real work: records belong to the address and browser where they were entered. To move, use Backup and Restore.
 
-One HTML file in plain JavaScript, with no outside libraries. Records are stored in IndexedDB and encrypted with AES-256-GCM through the Web Crypto API. Excel, CSV and PDF files are written by the app itself.
+**To update:** take a backup, replace the files in the host's `app` folder and keep the same address. The app then shows an **Update now** button. When updating from version 1.0, close and reopen the app twice first.
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `app/` | The finished app, ready to open or host |
+| `src/engine.js`, `src/ops.js` | Interest rules; business rules and permissions |
+| `src/store.js` | Encryption, storage and backup |
+| `src/ui.js`, `src/actions.js`, `src/style.css` | Screens |
+| `src/paper.js`, `src/files.js` | Receipts; Excel, CSV and PDF files |
+| `src/hi.js`, `src/lessons.js`, `src/voice.js` | Hindi wording, Learn page, voice sentence reader |
+| `docs/PRD.md` | Product requirements, written for version 1.3 |
+| `test/` | Tests |
+
+## Build and test
+
+```sh
+python3 build.py                  # joins src/ into dist/app (needs Pillow)
+node test/engine.test.js          # interest rules
+node test/voice.test.js           # voice sentence reader
+node test/strings.js --missing    # lists text without a Hindi version
+```
+
+For the full test in a real browser (needs Playwright and openpyxl), build first, then:
+
+```sh
+mkdir -p /tmp/shots
+python3 -m http.server 8123 -d dist/app &
+python3 test/e2e.py
+```
 
 ## Limits
 
-- Records live on one device. Without a backup, a lost device means lost records.
+- One device per shop: there is no cloud sync. Without a backup, a lost device means lost records.
+- Backups are reminded, not automatic. Reminders show only inside the app.
+- WhatsApp messages are not sent automatically; the user presses send.
+- One interest rule per girvi, not per item.
 - Role limits are enforced inside the app, not by a server.
-- `index.html` looks for a service worker, `sw.js`, which gives installation-style offline loading and update notices on a hosted site. It is not in this folder. Without it, the hosted page needs internet to load; the file opened from the device does not.
+- PIN protection depends on a strong device lock too: someone who copies the browser's files could try all 6-digit PINs.
+- Not reviewed by an outside security auditor.
 - Moneylending rules differ by state. Get legal advice before using this in a real shop.
+
+Storage, folder and backup-file names inside the app still say `girvipro` on purpose: changing them would hide existing records.

@@ -1,6 +1,6 @@
 # Tijori
 
-An offline girvi (pawn loan) register for Indian jewellery shops, in English and Hindi. Version 1.8. Earlier called GirviPro.
+An offline girvi (pawn loan) register for Indian jewellery shops, in English and Hindi. Version 1.9. Earlier called GirviPro.
 
 A shop owner can add customers and pledged jewellery, work out simple or compound interest, take payments, release items, and produce receipts and reports. Records are encrypted and stay on the shop's own device.
 

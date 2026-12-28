@@ -1,4 +1,4 @@
-const V='girvipro-20e3b0ebd4',F=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const V='girvipro-f881c4bb93',F=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data==='update')self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('girvipro-')&&x!==V).map(x=>caches.delete(x))))));

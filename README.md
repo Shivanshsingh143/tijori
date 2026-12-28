@@ -38,7 +38,24 @@ A shop owner can add customers and pledged jewellery, work out simple or compoun
 2. Open `app/index.html` in Chrome.
 3. Choose **See a sample shop**.
 
-## Install it on a phone or computer
+## Tijori for Windows
+
+`desktop/` packs the same app as a normal Windows program, with its own window, icon and Start menu entry. No browser is needed and it works without internet.
+
+**Install:** download `Tijori-Setup.exe` from [the latest release](https://github.com/Shivanshsingh143/tijori/releases/latest) and open it. Windows may say "Windows protected your PC", because the file is not signed with a paid certificate: choose **More info > Run anyway**.
+
+**Move records from the browser version:** take a backup there, then choose **I have a backup file** in the new app. The two do not share records.
+
+**Updates:** the app looks for a new release when it opens and every four hours, downloads it, and shows **Update now**. If that is ignored, it installs when Tijori is closed. **Help > Check for updates** does the same by hand. Without internet, open a newer `Tijori-Setup.exe` over the old one. Records are kept in `%APPDATA%\Tijori`, and stay there after an update or uninstall.
+
+**Send a new version to every shop:** raise `VERSION` in `build.py`, build, copy `dist/app` to `app`, and merge to `main`. GitHub then builds, tests and publishes the setup file. Merging without a new version number publishes nothing. Never rename the `Tijori` records folder or the `tijori://app` address in `desktop/main.js`, and keep this repository public, or installed copies cannot find updates.
+
+```sh
+cd desktop && npm ci && npm start   # run it from source
+npm test                            # opens the real app and checks it
+```
+
+## Install it on a phone, or host it
 
 1. Put the `app` folder on any HTTPS website host. The host only gives out the app; shop records never go to it.
 2. Open that address in Chrome (Android, Windows) or Safari (iPhone).
@@ -59,6 +76,7 @@ Use one fixed address for real work: records belong to the address and browser w
 | `src/ui.js`, `src/actions.js`, `src/style.css` | Screens |
 | `src/paper.js`, `src/files.js` | Receipts; Excel, CSV and PDF files |
 | `src/hi.js`, `src/lessons.js`, `src/voice.js` | Hindi wording, Learn page, voice sentence reader |
+| `desktop/` | Windows app: window, updates, setup file |
 | `docs/PRD.md` | Product requirements, written for version 1.3 |
 | `test/` | Tests |
 

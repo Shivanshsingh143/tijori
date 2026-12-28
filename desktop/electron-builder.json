@@ -1,0 +1,13 @@
+{
+  "appId": "in.tijori.app",
+  "productName": "Tijori",
+  "directories": { "output": "dist" },
+  "files": ["main.js", "preload.js", "app/**"],
+  "electronLanguages": ["en-US", "en-GB", "hi"],
+  "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "app/icon-512.png" },
+  "nsis": {
+    "oneClick": true, "perMachine": false, "artifactName": "Tijori-Setup.exe", "shortcutName": "Tijori",
+    "createDesktopShortcut": "always", "createStartMenuShortcut": true, "runAfterFinish": true, "deleteAppDataOnUninstall": false
+  },
+  "publish": { "provider": "github", "owner": "Shivanshsingh143", "repo": "tijori", "releaseType": "release" }
+}

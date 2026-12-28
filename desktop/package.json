@@ -1,0 +1,26 @@
+{
+  "name": "tijori",
+  "productName": "Tijori",
+  "version": "1.8.0",
+  "private": true,
+  "description": "Girvi register for jewellery shops",
+  "author": "Tijori",
+  "main": "main.js",
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "node prepare.js && electron .",
+    "test": "node prepare.js && node test/app.test.js",
+    "dist": "node prepare.js && electron-builder --win --x64 --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.66.1"
+  },
+  "overrides": {
+    "semver": "7.8.6"
+  }
+}

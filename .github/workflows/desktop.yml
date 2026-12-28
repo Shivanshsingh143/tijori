@@ -1,0 +1,67 @@
+name: Windows app
+# Every pull request: builds and tests the Windows app.
+# When a new version number reaches main: also publishes it. Installed copies then update themselves.
+on:
+  pull_request:
+    paths: [app/**, desktop/**, build.py, .github/workflows/desktop.yml]
+  push:
+    branches: [main]
+    paths: [app/**, desktop/**, build.py, .github/workflows/desktop.yml]
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: desktop/package-lock.json }
+      - run: npm ci
+      - run: node node_modules/electron/install.js
+      - run: npm test
+        env: { SHOTS: shots }
+      - run: npm run dist
+      - id: v
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Build a pretend newer version, only to test updating
+        run: npx electron-builder --win --x64 --publish never -c.extraMetadata.version=99.0.0 -c.directories.output=dist-next
+      - run: node test/update.test.js dist/Tijori-Setup.exe dist-next 99.0.0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tijori-Setup
+          path: |
+            desktop/dist/Tijori-Setup.exe
+            desktop/dist/Tijori-Setup.exe.blockmap
+            desktop/dist/latest.yml
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots, path: desktop/shots, if-no-files-found: ignore }
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: Tijori-Setup, path: out }
+      - name: Publish, unless this version is already out
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          V: ${{ needs.build.outputs.version }}
+        run: |
+          if gh release view "v$V" >/dev/null 2>&1; then echo "v$V is already published. Raise VERSION in build.py for a new one."; exit 0; fi
+          gh release create "v$V" out/Tijori-Setup.exe out/Tijori-Setup.exe.blockmap out/latest.yml --target "$GITHUB_SHA" --latest --title "Tijori ${V%.0}" \
+            --notes "Windows: download **Tijori-Setup.exe** and open it. Existing records stay as they are."

@@ -1,2 +1,6 @@
 dist/
+dist-next/
 __pycache__/
+node_modules/
+desktop/app/
+desktop/shots/

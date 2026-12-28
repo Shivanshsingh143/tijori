@@ -1,6 +1,6 @@
 """Joins src/ into one index.html, and makes the install files. Run: python3 build.py"""
 import pathlib,hashlib,json,base64,math
-VERSION='1.6'  # shown in Settings; raise it for each release
+VERSION='1.8'  # shown in Settings; raise it for each release
 R=pathlib.Path(__file__).parent;s=lambda n:(R/'src'/n).read_text(encoding='utf-8')
 js='\n'.join(s(n).replace("if (typeof module !== 'undefined')","if (false)") for n in ['hi.js','lessons.js','engine.js','files.js','store.js','ops.js','voice.js','paper.js','ui.js','actions.js'])
 assert '</script' not in js

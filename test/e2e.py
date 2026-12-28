@@ -20,6 +20,7 @@ async def main():
     await f('policy-rate','1.5');await g.select_option('#f-0-policy-count','days');await settle();t=await g.inner_text('[data-live=setupEx]');ok('₹500' in t and '₹4,500' in t,'setup example: 1.5%, 10 days=500, 90 days=4500: '+t)
     await g.select_option('#f-0-policy-count','full');await act('step','[data-arg="3"]');await f('owner','Asha');await f('a','123456');await f('b','123456');await act('finish');await settle();ok('harder' in await toast(),'weak PIN refused')
     await f('a','482915');await f('b','482915');await act('finish');await g.wait_for_selector('.code');code=await g.inner_text('.code');await g.check('#f-0-wrote');await act('enter');await g.wait_for_selector('.hero');ok(await g.locator('.side .brand b').inner_text()=='Lakshmi <b>Jewellers</b>','shop name shown as text, not code')
+    await g.click('.side [data-arg=customers]');await act('nav','[data-arg=settings]');await act('back');a=await g.inner_text('main h1');await act('back');ok(a=='Customers' and await g.locator('.hero').count()==1 and not await g.locator('#back').is_visible(),'Back returns to the previous page, and ends at the dashboard')
     # new girvi
     await act('newGirvi');await f('nc-name','Ravi <img src=x onerror=alert(1)>');await f('nc-mobile','+91 98765 43210');await g.check('#f-0-nc-consent')
     for nm,gr,net,v,l in(('','25','24','264000','150000'),('Ring','5','','50000','30000')):
@@ -66,7 +67,7 @@ async def main():
     await act('lock');await g.click('text=Vikas');await f('pin','111111');await act('login');await g.wait_for_timeout(700);ok('Wrong PIN' in await toast(),'wrong PIN refused')
     await f('pin','739164');await act('login');await g.wait_for_selector('.hero');t=await g.inner_text('.side');ok('Reports' not in t and 'Employees' not in t,'employee cannot see reports or employees')
     # offline
-    await g.wait_for_timeout(800);await c.set_offline(True);await g.reload();await g.wait_for_selector('#f-0-pin');await g.click('text=Asha');await f('pin','482915');await act('login');await g.wait_for_selector('.hero');await g.click('.side [data-arg=girvis]');await act('gfilter','[data-arg=all]');ok('GP1001' in await g.inner_text('main'),'opens and works with internet off after reload')
+    await g.wait_for_timeout(800);await c.set_offline(True);await g.reload();await g.wait_for_selector('#f-0-pin');await g.click('text=Asha');await g.evaluate('document.activeElement.blur()');await g.keyboard.type('48x2915');await g.wait_for_selector('.hero');await g.click('.side [data-arg=girvis]');await act('gfilter','[data-arg=all]');ok('GP1001' in await g.inner_text('main'),'opens and works with internet off after reload')
     # throttle + recovery
     await act('lock')
     for i in range(6): await g.click('text=Asha');await f('pin','000000');await act('login');await g.wait_for_timeout(700)

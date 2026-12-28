@@ -12,7 +12,7 @@ const MON = { en: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), 
 const fdate = s => { if (!s) return '–'; const [y, m, d] = s.split('-').map(Number); return `${d} ${MON[LANG][m - 1]} ${y}`; };
 const ftime = s => new Date(s).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 const localDay = s => { const d = new Date(s); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const IC = { home: 'M3 11l9-7 9 7v9H3zM9 20v-6h6v6', users: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-5 3-7 7-7s7 2 7 7M16 4a4 4 0 010 7M18 14c3 1 4 3 4 7', ticket: 'M3 6h18v4a2 2 0 000 4v4H3v-4a2 2 0 000-4zM15 6v12', rupee: 'M7 4h11M7 8h11M7 4h4c6 0 6 8 0 8H7l8 8', chart: 'M4 20V4M4 20h16M8 16v-5M12 16V7M16 16v-8', gear: 'M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3', ring: 'M12 21a7 7 0 100-14 7 7 0 000 14zM9 3h6l2 3-5 3-5-3z', open: 'M5 11h14v10H5zM8 11V7a4 4 0 017.5-2M12 15v3', lock: 'M5 11h14v10H5zM8 11V7a4 4 0 018 0v4M12 15v3', help: 'M4 4h7a3 3 0 011 2v14a3 3 0 00-2-1H4zM20 4h-7a3 3 0 00-1 2v14a3 3 0 012-1h6z', plus: 'M12 5v14M5 12h14', mic: 'M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zM6 11a6 6 0 0012 0M12 17v4', bell: 'M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4', search: 'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5', menu: 'M4 6h16M4 12h16M4 18h16', staff: 'M12 11a4 4 0 100-8 4 4 0 000 8zM4 21c0-5 3-7 8-7s8 2 8 7', sun: 'M12 16a4 4 0 100-8 4 4 0 000 8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19', moon: 'M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z', x: 'M6 6l12 12M18 6L6 18', cam: 'M4 8h4l2-3h4l2 3h4v11H4zM12 16a3 3 0 100-6 3 3 0 000 6z' };
+const IC = { back: 'M20 12H4M11 5l-7 7 7 7', home: 'M3 11l9-7 9 7v9H3zM9 20v-6h6v6', users: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-5 3-7 7-7s7 2 7 7M16 4a4 4 0 010 7M18 14c3 1 4 3 4 7', ticket: 'M3 6h18v4a2 2 0 000 4v4H3v-4a2 2 0 000-4zM15 6v12', rupee: 'M7 4h11M7 8h11M7 4h4c6 0 6 8 0 8H7l8 8', chart: 'M4 20V4M4 20h16M8 16v-5M12 16V7M16 16v-8', gear: 'M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3', ring: 'M12 21a7 7 0 100-14 7 7 0 000 14zM9 3h6l2 3-5 3-5-3z', open: 'M5 11h14v10H5zM8 11V7a4 4 0 017.5-2M12 15v3', lock: 'M5 11h14v10H5zM8 11V7a4 4 0 018 0v4M12 15v3', help: 'M4 4h7a3 3 0 011 2v14a3 3 0 00-2-1H4zM20 4h-7a3 3 0 00-1 2v14a3 3 0 012-1h6z', plus: 'M12 5v14M5 12h14', mic: 'M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zM6 11a6 6 0 0012 0M12 17v4', bell: 'M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4', search: 'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5', menu: 'M4 6h16M4 12h16M4 18h16', staff: 'M12 11a4 4 0 100-8 4 4 0 000 8zM4 21c0-5 3-7 8-7s8 2 8 7', sun: 'M12 16a4 4 0 100-8 4 4 0 000 8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19', moon: 'M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z', x: 'M6 6l12 12M18 6L6 18', cam: 'M4 8h4l2-3h4l2 3h4v11H4zM12 16a3 3 0 100-6 3 3 0 000 6z' };
 const ic = n => h`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 function jewel() { // a bridal necklace: pearl strand above, gem-set gold links with pearl drops below
   const at = (rx, ry, a) => { const p = b => [300 - rx * Math.cos(b), 24 + ry * Math.sin(b) ** 1.25], [x, y] = p(a), [u, v] = p(Math.min(Math.PI, a + .01)), [m, n] = p(Math.max(0, a - .01)); return [x, y, Math.atan2(v - n, u - m) * 180 / Math.PI]; };
@@ -72,18 +72,39 @@ const NAV = [['dashboard', 'Dashboard', 'home'], ['customers', 'Customers', 'use
 const navOk = n => !n[3] || (n[3] === 'owner' ? USER.role === 'owner' : can(n[3]));
 function render() {
   const app = $('#app'); applyTheme();
-  if (GATE) { CTX = F; keep(() => { app.innerHTML = Gates[GATE]().s; }); hydrate(app); return; }
+  if (GATE) { CTX = F; keep(() => { app.innerHTML = Gates[GATE]().s; }); hydrate(app); if (GATE === 'login' && (!document.activeElement || document.activeElement === document.body)) $('#f-0-pin')?.focus({ preventScroll: true }); return; }
   const cur = { customer: 'customers', girvi: 'girvis', newgirvi: 'girvis', report: 'reports', backup: 'settings', activity: 'settings', bell: '' }[VIEW] ?? VIEW, N = NAV.filter(navOk); CTX = F;
   const b = (n, c) => h`<button type="button" data-act="nav" data-arg="${n[0]}" ${cur === n[0] ? raw('aria-current="page"') : ''} title="${t(n[1])}">${ic(n[2])}<span>${c ? t({ girvis: 'Girvi', dashboard: 'Home', settings: 'More' }[n[0]] || n[1]) : t(n[1])}</span></button>`, nb = notices().length;
   keep(() => { app.innerHTML = h`<div class="shell ${mini ? 'min' : ''}"><nav class="side" aria-label="${t('Main menu')}"><div class="brand">${mark}<b>${S().name}</b></div>${N.map(n => b(n))}</nav><div>
-    <div class="top"><button type="button" class="ic side-t" data-act="mini" aria-label="${t('Main menu')}">${ic('menu')}</button><div class="brand">${mark}<b>${S().name}</b></div><div class="find">${ic('search')}<input id="gsearch" type="search" placeholder="${t('Search anything: name, mobile, jewellery, amount, date…')}" aria-label="${t('Search')}" value="${VIEW === 'search' ? P.q : ''}"></div><div class="btns"><button type="button" class="ic" data-act="nav" data-arg="bell" aria-label="${t('Reminders')}">${ic('bell')}${nb ? h`<span class="dot">${nb}</span>` : ''}</button>${themeBtn()}${btn('lock', '', { ic: 'lock', cls: 'ic', aria: t('Lock') })}</div></div>
+    <div class="top"><button type="button" class="ic side-t" data-act="mini" aria-label="${t('Main menu')}">${ic('menu')}</button><button type="button" id="back" data-act="back" aria-label="${t('Go to the previous page')}" ${VIEW === 'dashboard' ? raw('hidden') : ''}>${ic('back')}<span>${t('Back')}</span></button><div class="brand">${mark}<b>${S().name}</b></div><div class="find">${ic('search')}<input id="gsearch" type="search" placeholder="${t('Search anything: name, mobile, jewellery, amount, date…')}" aria-label="${t('Search')}" value="${VIEW === 'search' ? P.q : ''}"></div><div class="btns"><button type="button" class="ic" data-act="nav" data-arg="bell" aria-label="${t('Reminders')}">${ic('bell')}${nb ? h`<span class="dot">${nb}</span>` : ''}</button>${themeBtn()}${btn('lock', '', { ic: 'lock', cls: 'ic', aria: t('Lock') })}</div></div>
     <main id="main">${mainHtml()}</main></div>
     <nav class="tabs" aria-label="${t('Main menu')}">${['dashboard', 'girvis', 'customers', 'payments', 'settings'].map(k => b(NAV.find(n => n[0] === k), 1))}</nav></div>`.s; });
   hydrate(app); drawLive();
 }
 const LIVE = {}; function drawLive() { document.querySelectorAll('[data-live]').forEach(e => { try { e.innerHTML = LIVE[e.dataset.live](DLG.length && e.closest('dialog') ? DLG.at(-1).d : F).s; hydrate(e); } catch (x) { console.warn(x); } }); }
-function go(v, p = {}, back) { const old = $('#toast'); if (old.className === 'e') { try { old.hidePopover(); } catch { } old.hidden = true; } VIEW = v; P = p; F = v === 'newgirvi' ? (GD ??= newDraft(p.customerId)) : v === 'learn' ? { pol: { ...S().policy }, amount: '100000', from: addMonths(today(), -6), to: today() } : {}; if (!back) try { history.pushState({ v, p }, ''); } catch { } render(); scrollTo(0, 0); }
-addEventListener('popstate', e => { if (DLG.length) { closeDlg(); try { history.pushState({ v: VIEW, p: P }, ''); } catch { } return; } if (!GATE && e.state) go(e.state.v, e.state.p, true); });
+// Pages visited since signing in, newest last, each with its filters and scroll position, so Back returns to exactly what was there.
+let TRAIL = [], WHO = null, HN = 0; // HN: number of the browser history entry in use, to tell its Back from its Forward
+const leave = () => { if (WHO !== USER) { TRAIL = []; WHO = USER; return; } TRAIL.push({ v: VIEW, p: P, f: F, y: scrollY }); if (TRAIL.length > 60) TRAIL.shift(); };
+const samePage = (v, p) => VIEW === v && JSON.stringify(P) === JSON.stringify(p);
+const pageOk = (v, p) => v === 'customer' ? !!cust(p.id) : v === 'girvi' ? !!gir(p.id) : v === 'newgirvi' ? can('girvi.add') : v === 'report' ? can('reports') : navOk(NAV.find(n => n[0] === v) || []);
+function show(v, p, f, y = 0) { const old = $('#toast'); if (old.className === 'e') { try { old.hidePopover(); } catch { } old.hidden = true; } clearTimeout(sT); VIEW = v; P = p; F = f; render(); scrollTo(0, y); }
+function go(v, p = {}, fromBrowser) {
+  if (WHO !== USER || !samePage(v, p)) leave();
+  if (!fromBrowser) try { history.pushState({ v, p, n: ++HN }, ''); } catch { }
+  show(v, p, v === 'newgirvi' ? (GD ??= newDraft(p.customerId)) : v === 'learn' ? { pol: { ...S().policy }, amount: '100000', from: addMonths(today(), -6), to: today() } : {});
+}
+function back() {
+  while (TRAIL.length) {
+    const x = TRAIL.pop(); if (!pageOk(x.v, x.p) || samePage(x.v, x.p) || x.v === 'newgirvi' && !GD) continue; // a form already saved is skipped
+    return show(x.v, x.p, x.v === 'newgirvi' ? GD : x.f, x.y);
+  }
+  if (VIEW !== 'dashboard') show('dashboard', {}, {});
+}
+addEventListener('popstate', e => {
+  const x = e.state, fwd = x?.n > HN; HN = x?.n || 0; if (GATE || !USER) return;
+  if (DLG.length) { closeDlg(); try { history.pushState({ v: VIEW, p: P, n: ++HN }, ''); } catch { } return; }
+  if (!fwd) return back(); if (pageOk(x.v, x.p)) go(x.v, x.p, true);
+});
 function openDlg(title, body, d = {}, o = {}) { return new Promise(res => { DLG.push({ title, body, d, res, ...o }); drawDlg(); }); }
 function drawDlg() { const D = $('#dlg'), x = DLG.at(-1); if (!x) { if (D.open) D.close(); D.innerHTML = ''; return; } CTX = x.d; const y = D.scrollTop, act = document.activeElement, id = act?.id, cr = caret(act); D.innerHTML = h`<div class="dh"><h2 style="margin:0">${x.title}</h2>${btn('close', '', { ic: 'x', cls: 'ic', aria: t('Close') })}</div><div class="db">${x.body(x.d)}</div>`.s; if (!D.open) D.showModal(); D.scrollTop = x.drawn ? y : 0; x.drawn = true; refocus(id, cr); hydrate(D); drawLive(); }
 function closeDlg(v) { const x = DLG.pop(); drawDlg(); x?.res(v); }
@@ -94,13 +115,22 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-act]
 const ctxOf = e => e.closest('dialog') ? DLG.at(-1)?.d : F;
 document.addEventListener('input', e => { const b = e.target.dataset.b; if (e.target.id === 'gsearch') return search(e.target.value); if (!b) return; const d = ctxOf(e.target); if (!d) return; if (VIEW === 'newgirvi' && b === 'date' && !DLG.length && d.due === autoDue(d.date)) d.due = autoDue(e.target.value); setp(d, b, e.target.type === 'checkbox' ? e.target.checked : e.target.value); if ('re' in e.target.dataset && e.target.tagName !== 'SELECT' && e.target.type !== 'checkbox' && e.target.type !== 'date') return; if ('re' in e.target.dataset && e.target.type !== 'date') return redraw(); if (VIEW === 'newgirvi' && b === 'date' && !DLG.length) { const u = document.getElementById('f-0-due'); if (u) u.value = d.due || ''; } drawLive(); });
 document.addEventListener('change', e => { const p = e.target.dataset.file; if (p) { const d = ctxOf(e.target), fs = [...e.target.files], multi = e.target.multiple; run(async () => { for (const f of fs) { const u = await shrink(f, p === 'logo' ? 500 : 1100, p === 'logo'); if (multi) setp(d, p, [...(getp(d, p) || []), u]); else setp(d, p, u); } redraw(); }); } });
+// PIN page: the laptop keyboard works wherever the cursor is. Digits, Backspace, Delete or Esc to clear, Enter to open.
+document.addEventListener('keydown', e => {
+  if (GATE !== 'login' || DLG.length || e.ctrlKey || e.metaKey || e.altKey) return;
+  const hi = '०१२३४५६७८९'.indexOf(e.key), n = /^\d$/.test(e.key) ? e.key : hi >= 0 ? String(hi) : /^Numpad\d$/.test(e.code) ? e.code.slice(6) : null; // number pad works with Num Lock off too
+  const k = n ?? { Backspace: 'b', Delete: 'c', Escape: 'c' }[e.key], other = e.target.closest?.('button:not([data-act=key])');
+  if (k !== undefined) { e.preventDefault(); if (!e.repeat || k === 'b') run(() => A.key(k)); }
+  else if (e.key === 'Enter' && !other) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) run(() => A.login()); }
+  else if (e.key.length === 1 && e.key !== ' ') e.preventDefault(); // letters are not part of a PIN
+});
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input:not([type=search]):not([type=checkbox])')) { const b = (e.target.closest('dialog') || $('#app')).querySelector('[data-default]'); if (b) { e.preventDefault(); b.click(); } } });
 async function shrink(file, max, png) { const u = URL.createObjectURL(file), i = await loadImg(u); URL.revokeObjectURL(u); need(i, 'This photo could not be read. Use a JPG or PNG photo.'); const k = Math.min(1, max / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); return png ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .75); }
 let sT; function search(q) { clearTimeout(sT); sT = setTimeout(() => {
-  if (GATE || !USER) return; if (!q.trim()) { if (VIEW === 'search') go('dashboard'); return; }
+  if (GATE || !USER) return; if (!q.trim()) { if (VIEW === 'search') back(); return; }
   // Only the results are redrawn; the search box itself is left alone while the user types.
-  const fresh = VIEW !== 'search', m = $('#main'); VIEW = 'search'; P = { q }; F = { k: fresh ? '' : F.k }; CTX = F;
-  try { history[fresh ? 'pushState' : 'replaceState']({ v: 'search', p: { q } }, ''); } catch { }
+  const fresh = VIEW !== 'search', m = $('#main'); if (fresh) { leave(); $('#back').hidden = false; } VIEW = 'search'; P = { q }; F = { k: fresh ? '' : F.k }; CTX = F;
+  try { history[fresh ? 'pushState' : 'replaceState']({ v: 'search', p: { q }, n: fresh ? ++HN : HN }, ''); } catch { }
   document.querySelectorAll('[aria-current]').forEach(e => e.removeAttribute('aria-current')); m.innerHTML = mainHtml().s; hydrate(m); if (fresh) scrollTo(0, 0);
 }, 160); }
 
@@ -247,7 +277,7 @@ const V = {
   },
   report({ id }) {
     const r = REPORTS.find(x => x.id === id); F.from ??= r.dated === 'today' ? today() : r.dated ? addMonths(today(), -1) : ''; F.to ??= r.dated ? today() : ''; const us = Store.meta.users;
-    return h`<div class="head"><div>${btn('nav', t('All reports'), { arg: 'reports', cls: 'lk' })}<h1>${t(r.name)}</h1></div>${can('export') && h`<div class="row">${btn('export', 'Excel', { arg: 'xlsx', cls: 'pri' })}${btn('export', 'CSV', { arg: 'csv' })}${btn('export', 'PDF', { arg: 'pdf' })}</div>`}</div>
+    return h`<div class="head"><div><h1>${t(r.name)}</h1></div>${can('export') && h`<div class="row">${btn('export', 'Excel', { arg: 'xlsx', cls: 'pri' })}${btn('export', 'CSV', { arg: 'csv' })}${btn('export', 'PDF', { arg: 'pdf' })}</div>`}</div>
     <div data-live="presets"></div><div class="g">${inp('from', t('From'), { type: 'date' })}${inp('to', t('To'), { type: 'date' })}${inp('q', t('Customer or girvi ID'))}${r.f.includes('s') && inp('st', t('Status'), { opts: [['', t('All')], ...['Active', 'Partially Paid', 'Overdue', 'Partially Released', 'Ready to Release', 'Fully Released', 'Cancelled'].map(x => [x, t(x)])] })}${r.f.includes('e') && inp('e', t('Employee'), { opts: [['', t('All')], ...us.map(u => [u.id, u.name])] })}${r.f.includes('c') && inp('c', t('Category'), { opts: [['', t('All')], ...catList().map(c => [c, t(c)])] })}</div><div data-live="report"></div>`;
   },
   staff() { return h`<div class="head"><h1>${t('Employees')}</h1>${btn('addStaff', t('Add employee'), { cls: 'pri', ic: 'plus' })}</div><div>${Store.meta.users.map(u => h`<div class="li"><span class="m"><b>${u.name}</b><span class="mut sm">${t(ROLE[u.role])}${u.active ? '' : ' · ' + t('Switched off')}</span></span>${u.role !== 'owner' && u.active && h`${btn('resetPin', t('New PIN'), { arg: u.id, cls: 'lk' })}${btn('offStaff', t('Switch off'), { arg: u.id, cls: 'lk dan' })}`}</div>`)}</div>

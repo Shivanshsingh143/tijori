@@ -1,17 +1,18 @@
 """Joins src/ into one index.html, and makes the install files. Run: python3 build.py"""
 import pathlib,hashlib,json,base64,math
-VERSION='1.8'  # shown in Settings; raise it for each release
+VERSION='1.9'  # shown in Settings; raise it for each release
 R=pathlib.Path(__file__).parent;s=lambda n:(R/'src'/n).read_text(encoding='utf-8')
 js='\n'.join(s(n).replace("if (typeof module !== 'undefined')","if (false)") for n in ['hi.js','lessons.js','engine.js','files.js','store.js','ops.js','voice.js','paper.js','ui.js','actions.js'])
 assert '</script' not in js
 face=lambda name,file,rng:"@font-face{font-family:'%s';font-weight:100 800;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}\n"%(name,base64.b64encode((R/'src/fonts'/file).read_bytes()).decode(),rng)
 fonts=face('Anek Latin','latin.woff2','U+0000-00FF,U+2000-206F,U+2190-2193,U+2212')+face('Anek Devanagari','devanagari.woff2','U+0900-097F,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF')
+css=s('style.css').replace('art/jewel.webp','data:image/webp;base64,'+base64.b64encode((R/'src/art/jewel.webp').read_bytes()).decode())
 html=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tijori</title>
 <meta name="claude:search" content="Tijori (earlier called GirviPro) is an offline jewellery girvi (pawn loan) register for Indian shops. A shop owner sets up a shop, adds customers and pledged jewellery, works out simple or compound interest, takes payments, releases items and makes receipts and reports. Emerald and gold screens with pledge-slip cards, in English and Hindi. Also called a gold loan app, pawn shop software or digital bahi-khata.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a3329"><!--PWA-->
 <style>
-{fonts}{s('style.css')}</style></head><body><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div><div id="upd" role="status" hidden></div><div id="tip" hidden></div><div id="print"></div>
+{fonts}{css}</style></head><body><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div><div id="upd" role="status" hidden></div><div id="tip" hidden></div><div id="print"></div>
 <script>(() => {{ 'use strict'; const VERSION = '{VERSION}';
 {js}
 }})();</script></body></html>'''
